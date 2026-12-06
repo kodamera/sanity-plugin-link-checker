@@ -18,7 +18,10 @@ afterEach(() => {
   cleanup()
 })
 
-/** Mocks every 'sanity' export the components use. Call from vi.mock factories. */
+/**
+ * Mocks every export the components use from 'sanity', 'sanity/i18n' and Sanity's private
+ * '/lazy' entry. Call from vi.mock factories for each of those modules.
+ */
 export function sanityMock() {
   return {
     useTranslation: () => ({
@@ -33,8 +36,10 @@ export function sanityMock() {
         {subtitle}
       </div>
     ),
-    DocumentStatus: () => <div data-testid="mock-doc-status" />,
-    DocumentStatusIndicator: () => <div data-testid="mock-doc-status-indicator" />,
+    DocumentVersionsStatus: () => <div data-testid="mock-doc-status" />,
+    DocumentVersionsStatusIndicator: () => <div data-testid="mock-doc-status-indicator" />,
+    getPublishedId: (id: string) => id.replace(/^drafts\./, ''),
+    getDraftId: (id: string) => (id.startsWith('drafts.') ? id : `drafts.${id}`),
     useCurrentLocale: () => ({id: 'en-US'}),
     Translate: ({i18nKey}: {i18nKey: string}) => <span>{i18nKey}</span>,
     // Called at module-eval time by src/i18n/index.ts (`linkCheckerLocaleBundles`), which

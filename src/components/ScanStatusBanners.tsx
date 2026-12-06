@@ -1,6 +1,6 @@
 import {Button, Card, Flex, Spinner, Text} from '@sanity/ui'
 import type {JSX} from 'react'
-import {Translate, useTranslation} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 

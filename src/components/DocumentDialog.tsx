@@ -1,6 +1,8 @@
 import {Box, Button, Dialog, Flex, Stack, Text} from '@sanity/ui'
 import {type JSX, useCallback, useMemo} from 'react'
-import {useSchema, useTranslation, useValuePreview} from 'sanity'
+import {useSchema} from 'sanity'
+import {useValuePreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 import {describeFieldPath} from '../lib/humanizeFieldPath'

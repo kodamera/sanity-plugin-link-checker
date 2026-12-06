@@ -1,5 +1,5 @@
 import type {JSX} from 'react'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 import type {PreviewDocumentValue} from '../lib/resolvePreviewDocuments'
