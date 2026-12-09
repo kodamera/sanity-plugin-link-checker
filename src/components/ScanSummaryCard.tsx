@@ -46,7 +46,7 @@ export function ScanSummaryCard({
       documents: documentsScanned.toLocaleString(currentLocale.id),
       urls: urlsChecked.toLocaleString(currentLocale.id),
     }),
-  ].join(' · ')
+  ].join(', ')
 
   return (
     <Card border radius={2} shadow={0} padding={4} tone={issueCount > 0 ? 'caution' : 'positive'}>

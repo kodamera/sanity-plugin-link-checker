@@ -50,7 +50,7 @@ function summarizeHeadline(
   ].filter(Boolean)
   return {
     issueCount,
-    issueBreakdown: breakdownParts.length > 0 ? breakdownParts.join(' · ') : null,
+    issueBreakdown: breakdownParts.length > 0 ? breakdownParts.join(', ') : null,
     distinctBrokenRefs,
   }
 }
