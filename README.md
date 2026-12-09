@@ -7,6 +7,7 @@
 [![npm version](https://img.shields.io/npm/v/sanity-plugin-link-checker.svg)](https://www.npmjs.com/package/sanity-plugin-link-checker)
 [![CI](https://github.com/kodamera/sanity-plugin-link-checker/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/kodamera/sanity-plugin-link-checker/actions/workflows/main.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Sanity Studio v6.28+ and v7](https://img.shields.io/badge/Sanity%20Studio-v6.28%2B%20%7C%20v7-red)
 
 Finds broken links and references across a Sanity dataset and shows them in a
 Studio tool, with one click to jump straight to the offending document. Dangling-reference
