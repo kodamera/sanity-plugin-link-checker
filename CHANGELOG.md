@@ -5,6 +5,13 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.1](https://github.com/kodamera/sanity-plugin-link-checker/compare/v0.5.0...v0.5.1) (2026-12-09)
+
+### Bug Fixes
+
+- give document-status stubs a _system so the tool stops crashing ([0f58e8d](https://github.com/kodamera/sanity-plugin-link-checker/commit/0f58e8d3049a18380a2fdf355b2ce9c3b5ee44b4))
+- separate scan and result metadata with commas instead of middle dots ([63822ca](https://github.com/kodamera/sanity-plugin-link-checker/commit/63822ca5228d91954ea583b37b6b4f4fdf76ff53))
+
 ## [0.5.0](https://github.com/kodamera/sanity-plugin-link-checker/compare/v0.4.2...v0.5.0) (2026-12-09)
 
 ### Features
