@@ -1,16 +1,26 @@
+import {lazy, Suspense} from 'react'
 import type {Tool} from 'sanity'
 import {route} from 'sanity/router'
 
 import {LinkCheckerIcon} from './components/LinkCheckerIcon'
-import {LinkCheckerView} from './components/LinkCheckerView'
 import type {LinkCheckerPluginConfig} from './lib/types'
+
+// Loaded lazily: the view imports from Sanity's private `/lazy` entry (previews and
+// document status), which v7 requires to stay out of the studio's initial bundle.
+const LinkCheckerView = lazy(() =>
+  import('./components/LinkCheckerView').then((m) => ({default: m.LinkCheckerView})),
+)
 
 export function linkCheckerTool(config: LinkCheckerPluginConfig): Tool {
   return {
     name: 'link-checker',
     title: 'Link Checker',
     icon: LinkCheckerIcon,
-    component: () => <LinkCheckerView config={config} />,
+    component: () => (
+      <Suspense fallback={null}>
+        <LinkCheckerView config={config} />
+      </Suspense>
+    ),
     // /doc/:inspectDocId/:inspectKind keeps the open Details dialog in the URL - refresh
     // restores it, the browser back button closes it, and the link is shareable with a
     // teammate. inspectKind ('link' | 'reference') scopes Details to the section it was

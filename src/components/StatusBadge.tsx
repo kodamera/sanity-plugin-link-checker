@@ -1,7 +1,12 @@
 import {Badge, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
-import type {ComponentProps, JSX} from 'react'
-import {DocumentStatus, DocumentStatusIndicator, useTranslation} from 'sanity'
+import type {JSX} from 'react'
+import {getDraftId, getPublishedId, type VersionInfoDocumentStub} from 'sanity'
+import {
+  DocumentVersionsStatus,
+  DocumentVersionsStatusIndicator,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {type TFunction, useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 import type {DocumentState, DocumentStateUpdatedAt, UrlCheckResult} from '../lib/types'
@@ -34,35 +39,38 @@ export function ReferenceStatusBadge(): JSX.Element {
   )
 }
 
-// The indicator only checks presence of draft/published to decide which dots to draw, and
-// the tooltip content reads `_updatedAt` - a minimal stub carries everything both need.
-// (The indicator's prop type wants a full document stub, hence the cast.)
-type IndicatorStub = NonNullable<ComponentProps<typeof DocumentStatusIndicator>['draft']>
-
-function stubOf(updatedAt: string | undefined): IndicatorStub {
-  return {_updatedAt: updatedAt ?? ''} as unknown as IndicatorStub
+// The indicator reads each stub's `_id` (drafts.* vs published) to decide which dots to
+// draw - a minimal stub carries everything it needs. (Its prop type wants a full version
+// stub, hence the cast.)
+function stubOf(id: string, updatedAt: string | undefined): VersionInfoDocumentStub {
+  return {_id: id, _updatedAt: updatedAt ?? ''} as unknown as VersionInfoDocumentStub
 }
 
 /**
  * Sanity's own document-status lockup: the overlapping green/amber dots from the Studio's
- * document lists (`DocumentStatusIndicator`) with the native "Published - Edited Dec 6 /
- * Draft - Edited 3 hr. ago" tooltip (`DocumentStatus`, relative times and Studio i18n
- * included) - rather than hand-drawn dots that only imitate them.
+ * document lists (`DocumentVersionsStatusIndicator`) with the native "Published - Edited
+ * Dec 6 / Draft - Edited 3 hr. ago" tooltip (`DocumentVersionsStatus`, which loads the
+ * document's versions itself and brings relative times and Studio i18n) - rather than
+ * hand-drawn dots that only imitate them.
  */
 export function DocStateDot({
+  documentId,
   state,
   updatedAt,
 }: {
+  documentId: string
   state?: DocumentState
   updatedAt?: DocumentStateUpdatedAt
 }): JSX.Element | null {
   if (!state) return null
-  const draft = state === 'published' ? undefined : stubOf(updatedAt?.draft)
-  const published = state === 'draft' ? undefined : stubOf(updatedAt?.published)
+  const publishedId = getPublishedId(documentId)
+  const versions: VersionInfoDocumentStub[] = []
+  if (state !== 'published') versions.push(stubOf(getDraftId(publishedId), updatedAt?.draft))
+  if (state !== 'draft') versions.push(stubOf(publishedId, updatedAt?.published))
 
   return (
     <Tooltip
-      content={<DocumentStatus draft={draft ?? null} published={published ?? null} />}
+      content={<DocumentVersionsStatus documentGroupId={publishedId} />}
       placement="top"
       portal
     >
@@ -79,7 +87,7 @@ export function DocStateDot({
           height: 16,
         }}
       >
-        <DocumentStatusIndicator draft={draft} published={published} />
+        <DocumentVersionsStatusIndicator documentVersions={versions} />
       </span>
     </Tooltip>
   )
@@ -99,10 +107,7 @@ const HTTP_STATUS_DESCRIPTION_KEYS: Record<number, string> = {
   520: 'status.unknown-server-error',
 }
 
-function httpStatusDescription(
-  httpStatus: number | undefined,
-  t: (key: string, values?: Record<string, number>) => string,
-): string {
+function httpStatusDescription(httpStatus: number | undefined, t: TFunction): string {
   if (!httpStatus) return t('status.server-error')
   const key = HTTP_STATUS_DESCRIPTION_KEYS[httpStatus]
   if (key) return t(key)
@@ -111,10 +116,7 @@ function httpStatusDescription(
   return t('status.unexpected-status', {status: httpStatus})
 }
 
-function describeLinkStatus(
-  result: UrlCheckResult,
-  t: (key: string, values?: Record<string, number>) => string,
-): string {
+function describeLinkStatus(result: UrlCheckResult, t: TFunction): string {
   if (result.status === 'ok') return t('status.responded-successfully')
 
   if (result.status === 'unverifiable') {

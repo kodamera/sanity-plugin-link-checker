@@ -1,6 +1,7 @@
 import {Box, Button, Container, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {type JSX, type ReactNode, useCallback, useEffect, useMemo, useRef} from 'react'
-import {Translate, useClient, useTranslation, useWorkspace} from 'sanity'
+import {useClient, useWorkspace} from 'sanity'
+import {type TFunction, Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
@@ -36,7 +37,7 @@ const API_VERSION = '2024-01-01'
 function summarizeHeadline(
   activeBrokenRefs: ScanFinding[],
   activeBrokenLinks: ScanFinding[],
-  t: (key: string, values?: Record<string, number>) => string,
+  t: TFunction,
 ): {issueCount: number; issueBreakdown: string | null; distinctBrokenRefs: number} {
   const groupKeyOf = (f: ScanFinding) =>
     `${f.kind}:${f.fromId}:${f.kind === 'reference' ? f.refId : f.href}`
@@ -66,7 +67,7 @@ function RefsSubtitle({
 }: {
   holdingExternalLinks: boolean
   distinctBrokenRefs: number
-  t: (key: string, values?: Record<string, number>) => string
+  t: TFunction
 }): JSX.Element | null {
   if (!holdingExternalLinks || distinctBrokenRefs === 0) return null
   return (

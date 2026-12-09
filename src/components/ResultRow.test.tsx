@@ -11,6 +11,14 @@ vi.mock('sanity', async () => {
   const {sanityMock} = await import('./test/setup')
   return sanityMock()
 })
+vi.mock('sanity/i18n', async () => {
+  const {sanityMock} = await import('./test/setup')
+  return sanityMock()
+})
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', async () => {
+  const {sanityMock} = await import('./test/setup')
+  return sanityMock()
+})
 
 // The trailing controls collapse to an overflow menu below a CSS breakpoint (see
 // ResultRow.tsx's `display={['none', 'none', 'block']}` / `['block', 'block', 'none']`

@@ -10,7 +10,12 @@ import {
   useMemo,
   useState,
 } from 'react'
-import {SanityDefaultPreview, useSchema, useTranslation, useValuePreview} from 'sanity'
+import {useSchema} from 'sanity'
+import {
+  SanityDefaultPreview,
+  useValuePreview,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 import {describeFieldPath} from '../lib/humanizeFieldPath'
@@ -518,7 +523,11 @@ export function ResultRow({
                 popover={{portal: true, placement: 'bottom-end'}}
               />
             </Box>
-            <DocStateDot state={finding.docState} updatedAt={finding.docStateUpdatedAt} />
+            <DocStateDot
+              documentId={finding.fromId}
+              state={finding.docState}
+              updatedAt={finding.docStateUpdatedAt}
+            />
           </Flex>
         </Flex>
       </Box>

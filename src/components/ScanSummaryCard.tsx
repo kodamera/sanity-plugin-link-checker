@@ -1,6 +1,6 @@
 import {Card, Heading, Stack, Text} from '@sanity/ui'
 import type {JSX} from 'react'
-import {useCurrentLocale, useTranslation} from 'sanity'
+import {useCurrentLocale, useTranslation} from 'sanity/i18n'
 
 import {linkCheckerLocaleNamespace} from '../i18n'
 import type {ScanResult} from '../lib/types'
