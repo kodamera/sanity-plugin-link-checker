@@ -51,7 +51,7 @@ function DialogRow({
   const handleClick = useMemo(() => makeEditClickHandler(handleOpen), [handleOpen])
 
   const value = finding.kind === 'reference' ? finding.refId : finding.href
-  const placesSuffix = keys.length > 1 ? ` · ${t('result.occurrences', {count: keys.length})}` : ''
+  const placesSuffix = keys.length > 1 ? `, ${t('result.occurrences', {count: keys.length})}` : ''
 
   return (
     <Flex
@@ -134,8 +134,10 @@ export function DocumentDialog({
       id="link-checker-document-dialog"
       header={
         <span>
-          {title}{' '}
-          <span style={{color: 'var(--card-muted-fg-color)', fontWeight: 400}}>· {typeLabel}</span>
+          {title}
+          <span style={{color: 'var(--card-muted-fg-color)', fontWeight: 400, marginLeft: '0.5em'}}>
+            {typeLabel}
+          </span>
         </span>
       }
       onClose={onClose}

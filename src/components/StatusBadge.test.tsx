@@ -2,7 +2,7 @@
 import {screen} from '@testing-library/react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {LinkStatusBadge, ReferenceStatusBadge} from './StatusBadge'
+import {LinkStatusBadge, ReferenceStatusBadge, versionStubsFor} from './StatusBadge'
 import {renderUi} from './test/setup'
 
 // Dynamic import inside the factory (rather than a static import of `sanityMock` used
@@ -76,5 +76,42 @@ describe('ReferenceStatusBadge', () => {
   it('shows the dangling-reference badge key', () => {
     renderUi(<ReferenceStatusBadge />)
     expect(screen.getByText('badge.dangling-reference')).toBeInTheDocument()
+  })
+})
+
+describe('versionStubsFor', () => {
+  // Mirrors how Sanity's indicator picks a version (getTargetDocument in 6.28 and 7): by
+  // `_system.bundleId`, read without a guard. The indicator itself is mocked above, so this
+  // is what stands between a stub shape change and a crashed tool.
+  const find = (stubs: ReturnType<typeof versionStubsFor>, bundle: 'drafts' | 'published') =>
+    stubs.find((version) => {
+      const system = (version as unknown as {_system: {bundleId?: string}})._system
+      return bundle === 'published' ? !system.bundleId : system.bundleId === bundle
+    })
+
+  it('gives every stub a _system, since the indicator reads it unguarded', () => {
+    for (const state of ['draft', 'published', 'edited'] as const) {
+      for (const stub of versionStubsFor('abc', state)) {
+        expect((stub as unknown as {_system: unknown})._system).toBeTypeOf('object')
+      }
+    }
+  })
+
+  it('marks a draft-only document as a draft and not as published', () => {
+    const stubs = versionStubsFor('abc', 'draft')
+    expect(find(stubs, 'drafts')?._id).toBe('drafts.abc')
+    expect(find(stubs, 'published')).toBeUndefined()
+  })
+
+  it('marks a published document with a draft as both', () => {
+    const stubs = versionStubsFor('drafts.abc', 'edited')
+    expect(find(stubs, 'drafts')?._id).toBe('drafts.abc')
+    expect(find(stubs, 'published')?._id).toBe('abc')
+  })
+
+  it('marks a published-only document as published and not as a draft', () => {
+    const stubs = versionStubsFor('abc', 'published')
+    expect(find(stubs, 'published')?._id).toBe('abc')
+    expect(find(stubs, 'drafts')).toBeUndefined()
   })
 })

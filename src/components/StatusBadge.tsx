@@ -39,11 +39,38 @@ export function ReferenceStatusBadge(): JSX.Element {
   )
 }
 
-// The indicator reads each stub's `_id` (drafts.* vs published) to decide which dots to
-// draw - a minimal stub carries everything it needs. (Its prop type wants a full version
-// stub, hence the cast.)
-function stubOf(id: string, updatedAt: string | undefined): VersionInfoDocumentStub {
-  return {_id: id, _updatedAt: updatedAt ?? ''} as unknown as VersionInfoDocumentStub
+/**
+ * The version stubs `DocumentVersionsStatusIndicator` draws its dots from. Since Studio
+ * 6.28 the indicator decides draft vs published by `_system.bundleId` (`'drafts'` for a
+ * draft, absent for the published document), not by the `_id` prefix, and it reads
+ * `_system` without a guard: a stub without it crashes the whole tool with "Cannot read
+ * properties of undefined (reading 'bundleId')". (Its prop type wants a full version stub,
+ * hence the cast.)
+ */
+export function versionStubsFor(
+  documentId: string,
+  state: DocumentState,
+  updatedAt?: DocumentStateUpdatedAt,
+): VersionInfoDocumentStub[] {
+  const publishedId = getPublishedId(documentId)
+  const stubs: VersionInfoDocumentStub[] = []
+  if (state !== 'published') {
+    stubs.push(stubOf(getDraftId(publishedId), updatedAt?.draft, {bundleId: 'drafts'}))
+  }
+  if (state !== 'draft') stubs.push(stubOf(publishedId, updatedAt?.published, {}))
+  return stubs
+}
+
+function stubOf(
+  id: string,
+  updatedAt: string | undefined,
+  system: {bundleId?: string},
+): VersionInfoDocumentStub {
+  return {
+    _id: id,
+    _updatedAt: updatedAt ?? '',
+    _system: system,
+  } as unknown as VersionInfoDocumentStub
 }
 
 /**
@@ -64,9 +91,7 @@ export function DocStateDot({
 }): JSX.Element | null {
   if (!state) return null
   const publishedId = getPublishedId(documentId)
-  const versions: VersionInfoDocumentStub[] = []
-  if (state !== 'published') versions.push(stubOf(getDraftId(publishedId), updatedAt?.draft))
-  if (state !== 'draft') versions.push(stubOf(publishedId, updatedAt?.published))
+  const versions = versionStubsFor(documentId, state, updatedAt)
 
   return (
     <Tooltip

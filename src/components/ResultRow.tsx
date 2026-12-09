@@ -370,7 +370,7 @@ export function ResultRow({
     value: brokenValue,
   })
   const placesSuffix =
-    allKeys.length > 1 ? ` · ${t('result.occurrences', {count: allKeys.length})}` : ''
+    allKeys.length > 1 ? `, ${t('result.occurrences', {count: allKeys.length})}` : ''
   // Document type leads the subtitle - it's an urgency signal (a dead link on a legacy
   // article and one on the flagship landing page are different emergencies). Schema title
   // when defined (already human/locale-friendly), raw type name as fallback.
@@ -380,7 +380,7 @@ export function ResultRow({
         count: groups.length,
       })}${placesSuffix}`
     : `${singleSubtitle}${placesSuffix}`
-  const findingSubtitle = `${typeLabel} · ${findingDetail}`
+  const findingSubtitle = `${typeLabel}, ${findingDetail}`
   const hoverTitle = multi
     ? groups
         .map((g) => (g.finding.kind === 'reference' ? g.finding.refId : g.finding.href))
