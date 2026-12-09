@@ -5,6 +5,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.0](https://github.com/kodamera/sanity-plugin-link-checker/compare/v0.4.2...v0.5.0) (2026-12-09)
+
+### Features
+
+- support Sanity Studio v7 alongside v6.27+ ([db25ca5](https://github.com/kodamera/sanity-plugin-link-checker/commit/db25ca59538eb05b6e388a4f1821752f5479ef62))
+
 ## [0.4.2](https://github.com/kodamera/sanity-plugin-link-checker/compare/v0.4.1...v0.4.2) (2026-10-29)
 
 ### Bug Fixes
