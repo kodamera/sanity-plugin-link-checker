@@ -92,7 +92,7 @@ rankings). This covers the half they can't see — the content before it becomes
 npm install sanity-plugin-link-checker
 ```
 
-Works with Sanity Studio v6.27+ and v7. On older Studio v6 releases, use
+Works with Sanity Studio v6.28+ and v7. On older Studio v6 releases, use
 `npm install sanity-plugin-link-checker@^0.4`.
 
 ## Quick start
