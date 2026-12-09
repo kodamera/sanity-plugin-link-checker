@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file. See
 
 ### Features
 
-- support Sanity Studio v7 alongside v6.27+ ([db25ca5](https://github.com/kodamera/sanity-plugin-link-checker/commit/db25ca59538eb05b6e388a4f1821752f5479ef62))
+- support Sanity Studio v7 alongside v6.28+ ([db25ca5](https://github.com/kodamera/sanity-plugin-link-checker/commit/db25ca59538eb05b6e388a4f1821752f5479ef62))
 
 ## [0.4.2](https://github.com/kodamera/sanity-plugin-link-checker/compare/v0.4.1...v0.4.2) (2026-10-29)
 
